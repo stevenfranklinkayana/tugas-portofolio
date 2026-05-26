@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Steven Franklin Kayana | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Karla',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+overflow-x:hidden;
+background:#111;
+color:white;
+}
+
+/* HEADER SLIDER */
+
+.header-slider{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+z-index:-2;
+overflow:hidden;
+}
+
+.slide-bg{
+position:absolute;
+width:100%;
+height:100%;
+opacity:0;
+transition:1s;
+}
+
+.slide-bg img{
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(35%);
+}
+
+.slide-bg.active{
+opacity:1;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.5);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+}
+
+.logo span{
+color:#60a5fa;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+}
+
+nav ul li{
+margin:0 12px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#60a5fa;
+}
+
+/* SECTION */
+
+section{
+min-height:100vh;
+padding:120px 8% 60px;
+display:flex;
+align-items:center;
+justify-content:center;
+opacity:0;
+transform:translateY(40px);
+transition:0.8s;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* HOME */
+
+#home{
+text-align:left;
+}
+
+.home-content{
+max-width:700px;
+}
+
+.home-content h2{
+font-size:75px;
+line-height:1.2;
+margin-bottom:20px;
+}
+
+.home-content span{
+color:#60a5fa;
+}
+
+.home-content p{
+font-size:24px;
+line-height:1.7;
+margin-bottom:30px;
+}
+
+.btn{
+display:inline-block;
+padding:12px 28px;
+background:#2563eb;
+color:white;
+text-decoration:none;
+border-radius:10px;
+font-weight:600;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#1d4ed8;
+transform:translateY(-3px);
+}
+
+/* ABOUT */
+
+#about{
+background:#0f172a;
+}
+
+.about-box{
+width:100%;
+max-width:1200px;
+background:rgba(255,255,255,0.05);
+padding:50px;
+border-radius:25px;
+display:flex;
+align-items:center;
+gap:60px;
+flex-wrap:wrap;
+backdrop-filter:blur(5px);
+}
+
+.about-img{
+width:320px;
+height:320px;
+}
+
+.about-img img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:20px;
+border:4px solid white;
+}
+
+.about-text{
+flex:1;
+}
+
+.about-text h2{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.about-text p{
+font-size:22px;
+line-height:1.8;
+}
+
+/* SKILLS */
+
+#skills{
+background:#111827;
+}
+
+.skills-box{
+width:100%;
+max-width:1000px;
+background:rgba(255,255,255,0.05);
+padding:50px;
+border-radius:25px;
+}
+
+.skills-box h2{
+font-size:50px;
+margin-bottom:30px;
+}
+
+.skill{
+margin:25px 0;
+}
+
+.skill p{
+margin-bottom:10px;
+font-size:20px;
+}
+
+.bar{
+height:15px;
+background:#333;
+border-radius:10px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+background:#3b82f6;
+width:0;
+transition:1s;
+}
+
+/* PORTFOLIO */
+
+#portfolio{
+background:#0f172a;
+}
+
+.port-box{
+width:100%;
+max-width:1200px;
+background:rgba(255,255,255,0.05);
+padding:50px;
+border-radius:25px;
+text-align:center;
+}
+
+.port-box h2{
+font-size:50px;
+margin-bottom:35px;
+}
+
+.cards{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+/* CARD */
+
+.flip-card{
+width:280px;
+height:360px;
+perspective:1000px;
+}
+
+.flip-card-inner{
+position:relative;
+width:100%;
+height:100%;
+transition:transform 0.8s;
+transform-style:preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner{
+transform:rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+border-radius:20px;
+overflow:hidden;
+}
+
+.flip-card-front{
+background:white;
+color:black;
+}
+
+.flip-card-front img{
+width:100%;
+height:80%;
+object-fit:cover;
+}
+
+.flip-card-front h3{
+margin-top:12px;
+font-size:26px;
+}
+
+.flip-card-back{
+background:#2563eb;
+transform:rotateY(180deg);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:25px;
+text-align:center;
+}
+
+/* CONTACT */
+
+#contact{
+background:#111827;
+}
+
+.contact-box{
+width:100%;
+max-width:900px;
+background:rgba(255,255,255,0.05);
+padding:50px;
+border-radius:25px;
+text-align:center;
+}
+
+.contact-box h2{
+font-size:50px;
+margin-bottom:20px;
+}
+
+.contact-box p{
+font-size:22px;
+margin:12px 0;
+}
+
+/* FOOTER */
+
+footer{
+background:black;
+padding:20px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER SLIDER -->
+
+<div class="header-slider">
+
+<div class="slide-bg active">
+<img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1600">
+</div>
+
+<div class="slide-bg">
+<img src="image - Copy/foto1.jpg">
+</div>
+
+<div class="slide-bg">
+<img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=1600">
+</div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+ste<span>ven</span>
+</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#portfolio">Games</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HOME -->
+
+<section id="home">
+
+<div class="home-content">
+
+<h2>
+Hello,<br>
+It's me <span>Steven</span>
+</h2>
+
+<p>
+I'm a student from class 8F.<br>
+I like playing games and learning coding.
+</p>
+
+<a href="#about" class="btn">
+Tentang Saya
+</a>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="about-box">
+
+<div class="about-img">
+<img src="image - Copy/foto1.jpg">
+</div>
+
+<div class="about-text">
+
+<h2>About Me</h2>
+
+<p>
+Halo! Nama saya Steven Franklin Kayana.
+Saya adalah seorang pelajar yang suka bermain game,
+belajar coding, dan membuat website modern.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<div class="skills-box">
+
+<h2>My Skills</h2>
+
+<div class="skill">
+<p>Gaming</p>
+<div class="bar">
+<div class="fill" data-width="95%"></div>
+</div>
+</div>
+
+<div class="skill">
+<p>Matematika</p>
+<div class="bar">
+<div class="fill" data-width="100%"></div>
+</div>
+</div>
+
+<div class="skill">
+<p>Fisika</p>
+<div class="bar">
+<div class="fill" data-width="90%"></div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio">
+
+<div class="port-box">
+
+<h2>My Favorite Games</h2>
+
+<div class="cards">
+
+<div class="flip-card">
+
+<div class="flip-card-inner">
+
+<div class="flip-card-front">
+<img src="https://dl.dir.freefiremobile.com/common/web_event/official2.ff.garena.all/202210/82fe305f7dbb9f25e68996f8f719e576.jpg">
+<h3>Free Fire</h3>
+</div>
+
+<div class="flip-card-back">
+<h3>Free Fire</h3>
+<p>Game battle royale favorit saya.</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="flip-card">
+
+<div class="flip-card-inner">
+
+<div class="flip-card-front">
+<img src="https://tse4.mm.bing.net/th/id/OIP.0kC496Vk4Li5qLHm0bo2owHaEJ?pid=Api&P=0&h=180">
+<h3>Roblox</h3>
+</div>
+
+<div class="flip-card-back">
+<h3>Roblox</h3>
+<p>Roblox seru dan bisa bermain bersama teman.</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="flip-card">
+
+<div class="flip-card-inner">
+
+<div class="flip-card-front">
+<img src="https://image.idntimes.com/post/20221121/mobile-legends-cosmic-gleam-gusion-dc4e635724f66d17aa7edcbd83c7abbd.jpg?tr=w-1200,f-webp,q-75">
+<h3>Mobile Legends</h3>
+</div>
+
+<div class="flip-card-back">
+<h3>Mobile Legends</h3>
+<p>Saya suka bermain ML karena strategi dan gameplay.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="contact-box">
+
+<h2>Contact Me</h2>
+
+<p>Whatsapp: 08xxxxxxxx</p>
+<p>Email: steven@gmail.com</p>
+<p>Instagram: steven</p>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Steven Franklin Kayana</p>
+</footer>
+
+<script>
+
+/* SECTION SHOW */
+
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll",()=>{
+
+sections.forEach(sec=>{
+
+const pos = sec.getBoundingClientRect().top;
+
+if(pos < window.innerHeight - 100){
+
+sec.classList.add("show");
+
+}
+
+});
+
+/* SKILL */
+
+document.querySelectorAll(".fill").forEach(el=>{
+
+const pos = el.getBoundingClientRect().top;
+
+if(pos < window.innerHeight){
+
+el.style.width = el.dataset.width;
+
+}
+
+});
+
+});
+
+document.querySelector("#home").classList.add("show");
+
+/* HEADER SLIDER */
+
+let slideIndex = 0;
+
+const slides = document.querySelectorAll(".slide-bg");
+
+function showSlides(){
+
+slides.forEach(slide=>{
+slide.classList.remove("active");
+});
+
+slideIndex++;
+
+if(slideIndex > slides.length){
+slideIndex = 1;
+}
+
+slides[slideIndex-1].classList.add("active");
+
+setTimeout(showSlides,4000);
+
+}
+
+showSlides();
+
+</script>
+
+</body>
+</html>
